@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FBF5EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Through My Eyes ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D97757' d='M12 21s-7.5-4.7-10-9.1C.2 8.6 2 4.9 5.5 4.1c2-.5 4.1.3 5.4 2 .3.5.9.5 1.2 0 1.3-1.7 3.4-2.5 5.4-2C19 4.9 20.8 8.6 22 11.9 19.5 16.3 12 21 12 21z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME ============ */
+:root{
+  --bg:#FBF5EF;
+  --bg2:#F6EADF;
+  --card:#FFFDFA;
+  --card2:#FFF8F1;
+  --ink:#4B3B31;
+  --ink2:#7A6658;
+  --muted:#A69180;
+  --rose:#E89A8F;
+  --rose-deep:#CE7C6C;
+  --terra:#D98263;
+  --blush:#F8Dcd4;
+  --butter:#F1CF9B;
+  --sage:#A9B79E;
+  --grad:linear-gradient(135deg,#F0B3A6 0%,#DD8F75 100%);
+  --grad-soft:linear-gradient(135deg,#FBE7DF 0%,#F6D4C2 100%);
+  --shadow:0 10px 30px rgba(190,140,105,.14);
+  --shadow-sm:0 4px 14px rgba(190,140,105,.12);
+  --r:22px;
+  --r-sm:14px;
+  --font-h:'Cormorant Garamond',Georgia,serif;
+  --font-b:'Nunito',-apple-system,'Segoe UI',sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  min-height:100dvh;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ============ AMBIENT BACKGROUND ============ */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.blob-1{width:55vmax;height:55vmax;left:-18vmax;top:-16vmax;background:radial-gradient(circle,#F6D9C8,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.blob-2{width:48vmax;height:48vmax;right:-16vmax;bottom:-14vmax;background:radial-gradient(circle,#F3E3C3,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.blob-3{width:30vmax;height:30vmax;left:30%;top:55%;background:radial-gradient(circle,#EFE4D2,transparent 65%);animation:drift3 22s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(7vmax,5vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-6vmax,-5vmax) scale(1.08)}}
+@keyframes drift3{to{transform:translate(4vmax,-6vmax) scale(1.15)}}
+.float-hearts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.float-hearts i{position:absolute;bottom:-4vh;font-style:normal;opacity:0;color:var(--rose);animation:floatUp linear infinite;text-shadow:0 2px 8px rgba(216,130,99,.25)}
+@keyframes floatUp{0%{transform:translateY(0) rotate(-6deg) scale(.8);opacity:0}12%{opacity:.5}88%{opacity:.35}100%{transform:translateY(-108vh) rotate(8deg) scale(1.05);opacity:0}}
+
+/* ============ APP LAYOUT ============ */
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;padding:calc(14px + var(--safe-t)) 18px calc(var(--nav-h) + 26px + var(--safe-b));overflow:hidden}
+.screen{display:none;animation:none}
+.screen.active{display:block;animation:screenIn .42s cubic-bezier(.22,.8,.28,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stagger>*, .stagger-children>*{opacity:0;animation:rise .55s cubic-bezier(.22,.85,.3,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ============ HEADER ============ */
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 2px 18px}
+.brand{font-family:var(--font-h);font-size:clamp(27px,7vw,33px);font-weight:600;letter-spacing:.2px;line-height:1.05}
+.brand em{font-style:italic;color:var(--rose-deep)}
+.brand small{display:block;font-family:var(--font-b);font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.4px;margin-top:2px}
+.btn-ghost{width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--ink2);transition:transform .18s ease}
+.btn-ghost:active{transform:scale(.9)}
+.section-title{font-family:var(--font-h);font-size:26px;font-weight:600;margin:22px 2px 12px}
+.section-title .sub{display:block;font-family:var(--font-b);font-size:13px;font-weight:500;color:var(--muted);margin-top:1px;letter-spacing:.3px}
+
+/* ============ CARDS ============ */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;position:relative}
+.card.tint{background:var(--grad-soft)}
+.card.tint2{background:#F3EBDA}
+
+/* Affirmation of the day */
+.aff-card{background:linear-gradient(150deg,#FDEBE3,#F7DCCB);border-radius:26px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:16px}
+.aff-card::after{content:"❦";position:absolute;right:-6px;bottom:-18px;font-size:96px;color:rgba(217,131,99,.14);transform:rotate(-12deg)}
+.aff-label{font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:var(--rose-deep);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.aff-text{font-family:var(--font-h);font-size:23px;font-weight:500;line-height:1.4;margin:10px 2px 12px;min-height:64px}
+.aff-sub{font-size:12.5px;color:var(--ink2)}
+.aff-heart{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;color:var(--rose-deep);transition:transform .2s ease}
+.aff-heart:active{transform:scale(1.25)}
+.aff-heart.on{color:#fff;background:var(--grad)}
+
+/* THE big button */
+.big-btn{
+  position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:30px 18px 26px;border-radius:30px;color:#fff;
+  background:var(--grad);box-shadow:0 14px 40px rgba(217,131,99,.42), inset 0 1px 0 rgba(255,255,255,.35);
+  overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1);margin-bottom:18px;
+}
+.big-btn:active{transform:scale(.965)}
+.big-btn::before{content:"";position:absolute;top:-40%;left:-30%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:shimmer 4.5s ease-in-out infinite}
+@keyframes shimmer{0%,60%{left:-60%}100%{left:130%}}
+.big-heart{font-size:40px;animation:heartbeat 2.2s ease-in-out infinite;display:block;filter:drop-shadow(0 6px 12px rgba(160,60,40,.35))}
+@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.13)}16%{transform:scale(1)}26%{transform:scale(1.1)}34%{transform:scale(1)}}
+.big-label{font-family:var(--font-h);font-size:26px;font-weight:600;letter-spacing:.3px;text-shadow:0 2px 10px rgba(150,60,30,.25)}
+.big-sub{font-size:13px;opacity:.92;font-weight:600;text-shadow:0 1px 6px rgba(150,60,30,.2)}
+
+/* Quick rows */
+.row-scroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}
+.row-scroll::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow-sm);font-size:12px;font-weight:700;color:var(--ink2);transition:transform .18s ease}
+.chip:active{transform:scale(.93)}
+.chip .e{font-size:22px}
+.chip.active{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(217,131,99,.35)}
+
+/* Quick grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border-radius:var(--r);padding:16px 14px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;text-align:left;transition:transform .18s ease}
+.tile:active{transform:scale(.96)}
+.tile .ti{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+.tile .tl{font-size:13.5px;font-weight:800;line-height:1.25}
+.tile .ts{font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.ti-rose{background:#F9DED6;color:#C96B5B}.ti-tea{background:#F4E5C8;color:#B07D2E}.ti-sage{background:#E4EBDE;color:#6D8161}
+.ti-lav{background:#E9E2F0;color:#7C6894}.ti-blu{background:#DEEAF0;color:#5E7E8E}.ti-sand{background:#F2E2D3;color:#A06A45}
+
+/* ============ BOTTOM NAV ============ */
+nav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--safe-b));z-index:50;
+  width:min(500px,calc(100% - 20px));height:var(--nav-h);
+  background:rgba(255,252,247,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:26px;box-shadow:0 12px 34px rgba(160,110,70,.2),inset 0 1px 0 rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:space-around;padding:6px;
+}
+.nav-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);position:relative;transition:color .25s ease;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.3px}
+.nav-item svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.nav-item.active{color:var(--rose-deep)}
+.nav-item.active svg{transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 3px 6px rgba(206,124,108,.4))}
+.nav-item.active::before{content:"";position:absolute;inset:2px 10px;background:var(--grad-soft);border-radius:18px;z-index:-1;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+
+/* ============ OPEN WHEN ============ */
+.ow-list{display:flex;flex-direction:column;gap:12px}
+.ow-card{position:relative;border-radius:var(--r);padding:20px;color:#fff;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;text-align:left;transition:transform .18s ease}
+.ow-card:active{transform:scale(.97)}
+.ow-1{background:linear-gradient(135deg,#DE8B6B,#C96B4E)}
+.ow-2{background:linear-gradient(135deg,#A9B79E,#7E9572)}
+.ow-3{background:linear-gradient(135deg,#E2958C,#CE7366)}
+.ow-4{background:linear-gradient(135deg,#C3A9D8,#9E7FC0)}
+.ow-5{background:linear-gradient(135deg,#E7B87D,#D39249)}
+.ow-6{background:linear-gradient(135deg,#8FA9BC,#64849C)}
+.ow-7{background:linear-gradient(135deg,#D98E9A,#BC6575)}
+.ow-8{background:linear-gradient(135deg,#B8A480,#94805B)}
+.ow-emoji{font-size:30px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:0 0 auto;backdrop-filter:blur(4px)}
+.ow-name{font-family:var(--font-h);font-size:21px;font-weight:600;line-height:1.15}
+.ow-desc{font-size:12px;opacity:.9;font-weight:600;margin-top:2px}
+.ow-arrow{position:absolute;right:14px;opacity:.7}
+
+/* Envelope overlay */
+.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(74,49,38,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.overlay.open{display:flex;animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{width:min(520px,100%);background:var(--bg);border-radius:30px 30px 0 0;padding:22px 22px calc(26px + var(--safe-b));max-height:92vh;overflow-y:auto;animation:sheetUp .42s cubic-bezier(.22,.9,.28,1) both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet.center{width:min(520px,94%);border-radius:30px;margin:auto 0;animation:popIn .4s cubic-bezier(.22,.9,.3,1.25) both}
+@keyframes popIn{from{transform:scale(.9) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-h h3{font-family:var(--font-h);font-size:23px;font-weight:600}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--ink2);transition:transform .18s ease;flex:0 0 auto}
+.icon-btn:active{transform:scale(.88)}
+.icon-btn.heart.on{color:#fff;background:var(--grad)}
+
+.envelope{position:relative;perspective:1100px;margin:6px auto;max-width:420px}
+.env-body{position:relative;background:linear-gradient(160deg,#E89F8C,#D0785F);border-radius:18px;padding:20px;color:#FFF6EF;box-shadow:var(--shadow);overflow:hidden;min-height:260px;backface-visibility:hidden;transform-style:preserve-3d}
+.env-body::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 45%)}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:56%;background:linear-gradient(160deg,#F2B4A2,#E48A70);transform-origin:top;transform:rotateX(0deg);transition:transform .7s cubic-bezier(.6,.05,.3,1);z-index:3;border-radius:16px 16px 0 0;display:grid;place-items:center;color:rgba(255,255,255,.5)}
+.env-open .env-flap{transform:rotateX(180deg);z-index:1}
+.env-seal{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);z-index:4;width:62px;height:62px;border-radius:50%;background:var(--grad-soft);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:28px;box-shadow:0 6px 16px rgba(120,60,30,.3);transition:transform .6s cubic-bezier(.34,1.56,.64,1) .1s}
+.env-open .env-seal{transform:translate(-50%,-50%) scale(.2);opacity:0}
+.env-paper{position:relative;z-index:2;background:var(--card);color:var(--ink);border-radius:14px;padding:22px 20px;min-height:210px;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.9,.3,1) .12s;transform:translateY(18px) scale(.97);box-shadow:0 8px 20px rgba(120,60,30,.18)}
+.env-open .env-paper{transform:translateY(0) scale(1)}
+.env-cat{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--rose-deep);display:flex;align-items:center;gap:6px}
+.env-msg{font-family:var(--font-h);font-size:20px;line-height:1.55;margin:12px 0;flex:1;white-space:pre-line}
+.env-dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.env-dot{width:8px;height:8px;border-radius:50%;background:#EBD9CB;transition:all .3s ease}
+.env-dot.on{background:var(--rose-deep);transform:scale(1.3)}
+.env-actions{display:flex;gap:10px;margin-top:16px}
+
+/* ============ BUTTONS ============ */
+.btn{position:relative;flex:1;padding:14px;border-radius:18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease;overflow:hidden}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(217,131,99,.35)}
+.btn-soft{background:var(--blush);color:var(--rose-deep)}
+.btn-plain{background:var(--card);color:var(--ink2);box-shadow:var(--shadow-sm)}
+.btn-sm{padding:10px 14px;border-radius:14px;font-size:12.5px;flex:0 0 auto}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* ============ LETTERS ============ */
+.letter-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:center;text-align:left;transition:transform .18s ease}
+.letter-card:active{transform:scale(.97)}
+.letter-ico{width:46px;height:46px;border-radius:50%;background:var(--grad-soft);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.letter-name{font-family:var(--font-h);font-size:18.5px;font-weight:600}
+.letter-line{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.reader{font-family:var(--font-h);font-size:17.5px;line-height:1.85;color:var(--ink)}
+.reader .drop::first-letter{font-size:56px;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--rose-deep);font-weight:600}
+.reader p{margin-bottom:16px}
+.reader .sig{margin-top:22px;text-align:right;font-style:italic;font-size:19px;color:var(--rose-deep)}
+.reader .close-line{margin-top:38px;text-align:center;font-size:14px;color:var(--muted);font-style:italic}
+
+/* ============ MEMORIES ============ */
+.mem-add-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:18px;transition:transform .18s ease}
+.mem-add-card:active{transform:scale(.97)}
+.mem-empty{text-align:center;padding:44px 24px;color:var(--muted)}
+.mem-empty .big{font-size:52px;margin-bottom:12px}
+.mem-empty h4{font-family:var(--font-h);color:var(--ink2);font-size:22px;margin-bottom:8px}
+.mem-empty p{font-size:13.5px;line-height:1.6;max-width:300px;margin:0 auto}
+.mem-item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px;animation:rise .5s ease both}
+.mem-media{width:100%;height:200px;object-fit:cover;background:linear-gradient(135deg,var(--blush),var(--butter))}
+.mem-media.nophoto{display:flex;align-items:center;justify-content:center;font-size:44px}
+.mem-body{padding:14px 16px 16px}
+.mem-title{font-family:var(--font-h);font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mem-caption{font-size:13.5px;color:var(--ink2);line-height:1.55;margin:6px 0 10px}
+.mem-meta{display:flex;align-items:center;justify-content:space-between}
+.mem-date{font-size:11.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:5px}
+.mem-actions{display:flex;gap:8px}
+.mini-btn{width:34px;height:34px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;color:var(--ink2);transition:transform .18s ease}
+.mini-btn:active{transform:scale(.85)}
+.mini-btn.star.on{background:var(--grad);color:#fff}
+
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.input{width:100%;padding:13px 15px;border-radius:15px;border:1.5px solid #F0DFD0;background:var(--card);font-size:15px;color:var(--ink);outline:none;transition:border .2s ease;box-shadow:inset 0 1px 3px rgba(180,130,90,.06)}
+.input:focus{border-color:var(--rose)}
+textarea.input{resize:none;min-height:84px;line-height:1.5}
+.photo-drop{position:relative;border:2px dashed #E5CDBC;border-radius:16px;padding:16px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;background:var(--card2);overflow:hidden}
+.photo-drop img,.photo-drop video{width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:10px}
+.rec-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:#D2563C;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+
+/* ============ WINS ============ */
+.win-item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:16px 16px 14px;margin-bottom:12px;position:relative;display:flex;gap:12px;align-items:flex-start}
+.win-trophy{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F6D79B,#EDB44F);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.win-text{font-size:15px;font-weight:600;line-height:1.5;flex:1}
+.win-date{font-size:11px;color:var(--muted);font-weight:700;margin-top:5px;display:flex;align-items:center;gap:4px}
+.win-del{opacity:.55}
+.badge-count{display:inline-flex;align-items:center;gap:6px;background:var(--grad-soft);color:var(--rose-deep);padding:6px 14px;border-radius:30px;font-size:12.5px;font-weight:800;margin:0 2px 14px}
+
+/* confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.conf{position:absolute;width:10px;height:14px;border-radius:3px;top:-4vh;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(112vh) rotate(720deg);opacity:.6}}
+
+/* ============ MOODS ============ */
+.moods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mood-tile{background:var(--card);border-radius:18px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow-sm);font-size:11.5px;font-weight:800;color:var(--ink2);transition:transform .18s ease}
+.mood-tile:active{transform:scale(.92)}
+.mood-tile .e{font-size:26px;transition:transform .2s ease}
+.mood-tile:active .e{transform:scale(1.25)}
+.breathe{width:110px;height:110px;border-radius:50%;margin:26px auto 14px;display:grid;place-items:center;font-family:var(--font-h);font-size:17px;color:#fff;background:var(--grad);box-shadow:0 12px 34px rgba(217,131,99,.4);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.18)}}
+.mood-resp{margin-top:14px}
+.mood-kind{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--rose-deep);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.mood-line{font-family:var(--font-h);font-size:19px;line-height:1.55;margin-bottom:12px}
+.mood-touch{background:var(--grad-soft);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--ink2);margin-bottom:12px;font-weight:600}
+.mood-aff{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px}
+.mood-aff .t{font-family:var(--font-h);font-size:18px;font-weight:600;flex:1;line-height:1.4}
+.mood-history{margin-top:16px;font-size:12px;color:var(--muted);font-weight:700;text-align:center}
+
+/* ============ FAVORITES ============ */
+.fav-item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:16px 16px 16px 18px;margin-bottom:12px;display:flex;align-items:flex-start;gap:12px;text-align:left}
+.fav-type{font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--blush);color:var(--rose-deep);flex:0 0 auto;margin-top:2px}
+.fav-text{font-size:14.5px;line-height:1.5;flex:1;font-weight:600}
+.fav-star{color:var(--rose-deep)}
+
+/* ============ SETTINGS / MORE ============ */
+.set-row{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:16px 18px;margin-bottom:12px;transition:transform .18s ease}
+.set-row:active{transform:scale(.98)}
+.switch{position:relative;width:50px;height:30px;border-radius:30px;background:#E9DCCF;transition:background .25s ease;flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:left .25s cubic-bezier(.34,1.56,.64,1)}
+.switch.on{background:var(--grad)}
+.switch.on::after{left:23px}
+.more-tile{display:flex;align-items:center;gap:14px}
+
+/* ============ PASSCODE GATE ============ */
+#gate{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#FBE9E2,#F6Dfd0);display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+#gate.show{display:flex;animation:fadeIn .5s ease both}
+.gate-heart{font-size:52px;animation:heartbeat 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(217,131,99,.4));margin-bottom:14px}
+.gate-title{font-family:var(--font-h);font-size:27px;font-weight:600;margin-bottom:4px}
+.gate-sub{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:26px}
+.gate-dots{display:flex;gap:12px;margin-bottom:30px;min-height:18px}
+.gate-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--rose-deep);transition:all .18s ease}
+.gate-dot.on{background:var(--rose-deep);transform:scale(1.15)}
+.gate-dot.err{background:#C94F3D;border-color:#C94F3D;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.key{width:76px;height:76px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:24px;font-weight:700;color:var(--ink);display:grid;place-items:center;transition:transform .15s ease}
+.key:active{transform:scale(.9);background:var(--blush)}
+.key.key-back{font-size:20px}
+
+/* ============ WELCOME ============ */
+#welcome{position:fixed;inset:0;z-index:210;background:linear-gradient(160deg,#FBE9E2,#F0D9C4);display:none;align-items:center;justify-content:center;padding:30px;text-align:center}
+#welcome.show{display:flex;animation:fadeIn .6s ease both}
+.wel-card{max-width:360px}
+.wel-heart{font-size:64px;animation:heartbeat 2.2s ease-in-out infinite;margin-bottom:18px;filter:drop-shadow(0 10px 20px rgba(217,131,99,.4))}
+.wel-title{font-family:var(--font-h);font-size:32px;font-weight:600;margin-bottom:12px}
+.wel-text{font-size:14.5px;line-height:1.75;color:var(--ink2);margin-bottom:24px;font-weight:500}
+
+/* ============ TOAST ============ */
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 28px + var(--safe-b));transform:translateX(-50%) translateY(20px);z-index:150;background:rgba(75,59,49,.94);color:#FFF7EF;font-size:13px;font-weight:700;padding:12px 20px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.22,.9,.3,1);max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* need overlay */
+.need-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 4px 0}
+.need-heart{width:92px;height:92px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:42px;box-shadow:0 14px 38px rgba(217,131,99,.42);animation:heartbeat 2s ease-in-out infinite;margin-bottom:18px}
+.need-badge{font-size:10.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:30px;background:var(--blush);color:var(--rose-deep);margin-bottom:14px}
+.need-text{font-family:var(--font-h);font-size:21px;line-height:1.6;color:var(--ink);white-space:pre-line;min-height:120px}
+.need-meta{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px}
+.need-caption{font-size:13.5px;color:var(--ink2);line-height:1.55;margin-top:8px;font-weight:600}
+.need-actions{display:flex;gap:10px;margin-top:20px;width:100%}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<div class="float-hearts" id="floatHearts"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-10-9.1C.2 8.6 2 4.9 5.5 4.1c2-.5 4.1.3 5.4 2 .3.5.9.5 1.2 0 1.3-1.7 3.4-2.5 5.4-2C19 4.9 20.8 8.6 22 11.9 19.5 16.3 12 21 12 21z"/></symbol>
+    <symbol id="i-heart-o" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20.5S4.8 16 2.3 11.9C1 9.4 2.9 5.8 6.4 5c2-.5 4.1.3 5.3 1.9.2.4.8.4 1 0 1.2-1.6 3.3-2.4 5.3-1.9 3.5.8 5.4 4.4 4.1 6.9C19.2 16 12 20.5 12 20.5z"/></symbol>
+    <symbol id="i-env" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 6.5h18v12H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7l9 6.5L21 7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 6l1.4-2.2h5.2L16 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.8 5.7L19.5 9l-5.7 1.8L12 16.5l-1.8-5.7L4.5 9l5.7-1.3zM19 14l.9 2.8L22.5 17l-2.6.9L19 20.5l-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-shuf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 7h3.5c2 0 2.8 1.3 4 3 .9 1.3 1.7 3 3 3s2.2 0 3.3-.6M17 9l3 3-3 3M3 17h3.5c1.5 0 2.3-.7 3.3-1.9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9V21H5.5A1.5 1.5 0 0 1 4 19.5z"/></symbol>
+  </defs>
+</svg>
+
+<!-- PASSCODE GATE -->
+<div id="gate" role="dialog" aria-label="Unlock">
+  <div class="gate-heart">💗</div>
+  <h2 class="gate-title" id="gateTitle">Welcome back, love</h2>
+  <p class="gate-sub">Enter your passcode</p>
+  <div class="gate-dots" id="gateDots"></div>
+  <div class="keypad" id="gateKeypad"></div>
+</div>
+
+<!-- WELCOME -->
+<div id="welcome" role="dialog">
+  <div class="wel-card">
+    <div class="wel-heart">🤍</div>
+    <h2 class="wel-title">Through My Eyes</h2>
+    <p class="wel-text" id="welText">A little space I built just for you — to find me, my words, and everything I love about you, even on the days you forget. Tuck in. Take your time. This is yours.</p>
+    <button class="btn btn-primary" id="btnWelcome" style="width:100%">Take me in ❤️</button>
+  </div>
+</div>
+
+<div id="app">
+  <!-- ============ HOME ============ -->
+  <main>
+    <section class="screen active" id="screen-home">
+      <header class="head">
+        <div>
+          <div class="brand">Through My <em>Eyes</em><small id="homeDate"></small></div>
+        </div>
+        <button class="btn-ghost" id="btnSettings" aria-label="Settings"></button>
+      </header>
+
+      <div class="stagger">
+        <div style="--d:0ms">
+          <div class="aff-card">
+            <div class="aff-label"><svg style="width:14px;height:14px"><use href="#i-spark"/></svg> Today's whisper</div>
+            <div class="aff-text" id="affText"></div>
+            <div class="aff-sub" id="affSub">From me to you, every single day.</div>
+            <button class="aff-heart" id="affHeart" aria-label="Favorite"></button>
+          </div>
+        </div>
+
+        <div style="--d:70ms">
+          <button class="big-btn" id="btnNeed">
+            <span class="big-heart">❤️</span>
+            <span class="big-label">I Need You Right Now</span>
+            <span class="big-sub">a message, a voice, a memory — just for you</span>
+          </button>
+        </div>
+
+        <div style="--d:140ms">
+          <p class="section-title" style="margin-top:6px">How are you feeling right now?<span class="sub">Be honest with me — I'll meet you there.</span></p>
+          <div class="row-scroll" id="moodQuick"></div>
+        </div>
+
+        <div style="--d:210ms">
+          <p class="section-title">Little doors into my heart<span class="sub">Every one of them was made for you.</span></p>
+          <div class="grid2" id="quickGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OPEN WHEN ============ -->
+    <section class="screen" id="screen-openwhen">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Open <em>When…</em><small>I wrote these for the exact moment you need them</small></div></div>
+      </header>
+      <div class="ow-list" id="owList"></div>
+    </section>
+
+    <!-- ============ LETTERS ============ -->
+    <section class="screen" id="screen-letters">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Letters <em>to You</em><small>Whole letters, from my heart to yours</small></div></div>
+      </header>
+      <div id="lettersList"></div>
+    </section>
+
+    <!-- ============ MEMORIES ============ -->
+    <section class="screen" id="screen-memories">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Our <em>Timeline</em><small>Every beautiful thing we've lived</small></div></div>
+        <button class="btn-ghost" id="btnMemAdd" aria-label="Add memory"></button>
+      </header>
+      <div id="memWrap"></div>
+    </section>
+
+    <!-- ============ MORE ============ -->
+    <section class="screen" id="screen-more">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">More <em>for You</em><small>Everything else, wrapped in care</small></div></div>
+      </header>
+      <div class="grid2 stagger" id="moreGrid"></div>
+      <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:26px;font-weight:700;letter-spacing:.4px">made with my whole heart, for you 🤍</p>
+    </section>
+
+    <!-- ============ REASONS ============ -->
+    <section class="screen" id="screen-reasons">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Reasons I <em>Love You</em><small>One hundred of them. Yes, one hundred.</small></div></div>
+      </header>
+      <div class="card tint" id="reasonCard" style="min-height:270px;display:flex;flex-direction:column;overflow:hidden;padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="aff-label"><svg style="width:13px;height:13px"><use href="#i-heart"/></svg> Reason</span>
+          <div style="display:flex;gap:8px">
+            <button class="icon-btn" id="btnReasonShuffle" aria-label="Shuffle" style="width:34px;height:34px"></button>
+            <button class="icon-btn heart" id="btnReasonFav" aria-label="Favorite" style="width:34px;height:34px"></button>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center" id="reasonSlot">
+          <div class="need-text" style="font-size:24px;min-height:0;width:100%" id="reasonText"></div>
+        </div>
+        <div style="margin-top:14px">
+          <div style="height:6px;background:#F2E2D3;border-radius:10px;overflow:hidden"><div id="reasonBar" style="height:100%;width:1%;background:var(--grad);border-radius:10px;transition:width .4s ease"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <span style="font-size:12.5px;font-weight:800;color:var(--ink2)" id="reasonCount"></span>
+            <div style="display:flex;gap:8px">
+              <button class="icon-btn" id="btnReasonPrev" aria-label="Previous" style="width:38px;height:38px"></button>
+              <button class="icon-btn" id="btnReasonNext" aria-label="Next" style="width:38px;height:38px"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px;font-weight:600">Every reason is true. Every reason is <em>you</em>.</p>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-soft" id="btnReasonSurprise">Surprise me 💌</button>
+      </div>
+    </section>
+
+    <!-- ============ WINS ============ -->
+    <section class="screen" id="screen-wins">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Your <em>Wins</em><small>Big or small, I celebrate all of you</small></div></div>
+      </header>
+      <div id="winsWrap"></div>
+      <button class="btn btn-primary" id="btnWinAdd" style="margin-top:6px">+ I did something good today</button>
+    </section>
+
+    <!-- ============ MOODS ============ -->
+    <section class="screen" id="screen-moods">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Mood <em>Check-in</em><small>I'll hold whatever you're feeling</small></div></div>
+      </header>
+      <p class="section-title" style="margin-top:4px">What's in your heart right now?</p>
+      <div class="moods-grid" id="moodsGrid"></div>
+      <p class="mood-history" id="moodHistory"></p>
+    </section>
+
+    <!-- ============ AFFIRMATIONS ============ -->
+    <section class="screen" id="screen-affirmations">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Daily <em>Affirmations</em><small>What I need you to remember</small></div></div>
+      </header>
+      <div id="affList"></div>
+    </section>
+
+    <!-- ============ FAVORITES ============ -->
+    <section class="screen" id="screen-favorites">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Your <em>Favorites</em><small>Everything that helped — kept close</small></div></div>
+      </header>
+      <div id="favWrap"></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="screen" id="screen-settings">
+      <header class="head">
+        <div><div class="brand" style="font-size:26px">Our little <em>Settings</em><small>Make this space feel like yours</small></div></div>
+      </header>
+      <p class="section-title" style="margin-top:4px;font-size:20px">Names<span class="sub">Optional — used in your greetings</span></p>
+      <div class="set-row">
+        <div class="field" style="margin:0">
+          <label>Their name</label>
+          <input class="input" id="setHisName" placeholder="e.g. Arjun" maxlength="20" autocomplete="off">
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="field" style="margin:0">
+          <label>My name (yours)</label>
+          <input class="input" id="setHerName" placeholder="e.g. Shruti" maxlength="20" autocomplete="off">
+        </div>
+      </div>
+      <p class="section-title" style="font-size:20px">Privacy<span class="sub">Keep this world just between us</span></p>
+      <div class="set-row" style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:800;font-size:14.5px">Passcode lock</div>
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px" id="passState">Off</div>
+        </div>
+        <button class="switch" id="switchPass" role="switch" aria-checked="false"></button>
+      </div>
+      <div class="set-row" style="display:flex;align-items:center;justify-content:space-between" id="rowChangePass" hidden>
+        <div style="font-weight:800;font-size:14.5px">Change passcode</div>
+        <button class="btn btn-soft btn-sm" id="btnChangePass">Change</button>
+      </div>
+      <p class="section-title" style="font-size:20px">Your data<span class="sub">It lives only on this device</span></p>
+      <div class="set-row" style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px"><div class="mem-meta" style="margin:0"><svg style="width:20px;height:20px;color:var(--terra)"><use href="#i-dl"/></svg></div>
+        <div><div style="font-weight:800;font-size:14.5px">Backup my message</div><div style="font-size:11.5px;color:var(--muted);font-weight:700">Download everything I've saved</div></div></div>
+        <button class="btn btn-soft btn-sm" id="btnExport">Export</button>
+      </div>
+      <div class="set-row" style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px"><div class="mem-meta" style="margin:0"><svg style="width:20px;height:20px;color:#C94F3D"><use href="#i-trash"/></svg></div>
+        <div><div style="font-weight:800;font-size:14.5px">Start fresh</div><div style="font-size:11.5px;color:var(--muted);font-weight:700">Erase all data on this device</div></div></div>
+        <button class="btn btn-plain btn-sm" id="btnReset">Reset</button>
+      </div>
+      <p class="section-title" style="font-size:20px">About</p>
+      <div class="card tint" style="font-size:13px;line-height:1.7;color:var(--ink2);font-weight:600">
+        Through My Eyes is a little world built by one person who loves you completely. When you're low, open it. When you're high, open it. I'll be here — in the words, in the memories, in the quiet. You are never alone in this.
+      </div>
+    </section>
+  </main>
+
+  <!-- NAV -->
+  <nav aria-label="Main">
+    <button class="nav-item active" data-nav="home"><svg><use href="#i-home"/></svg>Home</button>
+    <button class="nav-item" data-nav="openwhen"><svg><use href="#i-env"/></svg>Open When</button>
+    <button class="nav-item" data-nav="letters"><svg><use href="#i-book"/></svg>Letters</button>
+    <button class="nav-item" data-nav="memories"><svg><use href="#i-cam"/></svg>Memories</button>
+    <button class="nav-item" data-nav="more"><svg><use href="#i-more"/></svg>More</button>
+  </nav>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+
+<!-- Need you now -->
+<div class="overlay" id="needOverlay">
+  <div class="sheet center">
+    <div class="sheet-h"><h3>I'm here 🤍</h3><button class="icon-btn" id="btnNeedClose" aria-label="Close"></button></div>
+    <div class="need-wrap">
+      <div class="need-heart">❤️</div>
+      <div class="need-badge" id="needBadge">message</div>
+      <div class="need-text" id="needText"></div>
+      <div class="need-caption" id="needCaption" hidden></div>
+      <div class="need-meta" id="needMeta"></div>
+      <div class="need-actions">
+        <button class="btn btn-plain" id="btnNeedAgain">Another one 💫</button>
+        <button class="icon-btn heart" id="btnNeedFav" style="width:auto;padding:0 18px;border-radius:18px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px"><svg style="width:18px;height:18px"><use id="needFavIcon" href="#i-heart-o"/></svg> Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Envelope -->
+<div class="overlay" id="envOverlay">
+  <div class="sheet center">
+    <div class="sheet-h"><h3>For you, always</h3><button class="icon-btn" id="envClose" aria-label="Close"></button></div>
+    <div class="envelope" id="envBox" style="cursor:pointer">
+      <div class="env-body">
+        <div class="env-paper">
+          <div class="env-cat" id="envCat"></div>
+          <div class="env-msg" id="envMsg"></div>
+          <div class="env-dots" id="envDots"></div>
+        </div>
+        <div class="env-flap"></div>
+        <div class="env-seal">💌</div>
+      </div>
+    </div>
+    <p id="envHint" style="text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:14px">tap the envelope to open it 🤍</p>
+    <div class="env-actions" id="envActions" hidden>
+      <button class="btn btn-plain" id="envNext">Another from this letter</button>
+      <button class="icon-btn heart" id="envFav" style="width:auto;padding:0 18px;border-radius:18px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px"><svg style="width:18px;height:18px"><use id="envFavIcon" href="#i-heart-o"/></svg> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mood response -->
+<div class="overlay" id="moodOverlay">
+  <div class="sheet center">
+    <div class="sheet-h"><h3>I'm here with you</h3><button class="icon-btn" id="btnMoodClose" aria-label="Close"></button></div>
+    <div style="text-align:center">
+      <div class="breathe" id="breatheCircle">breathe</div>
+      <p class="gate-sub" id="breatheHint" style="margin:2px 0 0">in… and out… with me</p>
+    </div>
+    <div class="mood-resp" id="moodResp" hidden>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:28px" id="moodRespEmoji"></span><div><div class="aff-label" style="margin:0">what I want you to know</div><div style="font-size:13.5px;font-weight:800;color:var(--ink2)" id="moodRespName"></div></div></div>
+      <p class="mood-line" id="moodRespMsg"></p>
+      <div class="mood-touch" id="moodRespTouch"></div>
+      <div class="mood-touch" id="moodRespAction" style="background:#F3EBDA"></div>
+      <div class="mood-aff" style="margin-top:12px">
+        <div class="t" id="moodRespAff"></div>
+        <button class="aff-heart" id="moodAffFav" aria-label="Save affirmation" style="position:static;background:var(--blush)"></button>
+      </div>
+      <button class="btn btn-soft" id="btnMoodDone" style="width:100%;margin-top:16px">Feel a little lighter 🤍</button>
+    </div>
+  </div>
+</div>
+
+<!-- Letter reader -->
+<div class="overlay" id="letterOverlay">
+  <div class="sheet">
+    <div class="sheet-h">
+      <div><h3 id="letterTitle"></h3><div style="font-size:12px;color:var(--muted);font-weight:700" id="letterDate"></div></div>
+      <button class="icon-btn heart" id="letterFav" aria-label="Favorite"></button>
+    </div>
+    <div class="reader" id="letterBody"></div>
+    <button class="btn btn-soft" id="letterClose" style="width:100%;margin-top:16px">Hold this close 🤍</button>
+  </div>
+</div>
+
+<!-- Memory detail -->
+<div class="overlay" id="memDetail">
+  <div class="sheet">
+    <div class="mem-item" style="margin:0;box-shadow:none">
+      <div class="mem-media" id="memDetMedia"></div>
+      <div class="mem-body">
+        <div class="mem-title" id="memDetTitle"></div>
+        <div class="mem-caption" id="memDetCaption"></div>
+        <div class="mem-meta">
+          <span class="mem-date" id="memDetDate"></span>
+          <div class="mem-actions">
+            <button class="mini-btn star" id="memDetFav" aria-label="Favorite"></button>
+            <button class="mini-btn" id="memDetDel" aria-label="Delete"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-soft" id="memDetClose" style="width:100%">Close</button>
+  </div>
+</div>
+
+<!-- Add memory -->
+<div class="overlay" id="memModal">
+  <div class="sheet center">
+    <div class="sheet-h"><h3>Add a memory 📸</h3><button class="icon-btn" id="memModalClose" aria-label="Close"></button></div>
+    <div class="field">
+      <label>Title</label>
+      <input class="input" id="memTitle" placeholder="e.g. That rainy evening" maxlength="60">
+    </div>
+    <div class="field">
+      <label>What happened? (caption)</label>
+      <textarea class="input" id="memCaption" placeholder="Tell the story — how you felt, what we laughed about…" maxlength="400"></textarea>
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input class="input" type="date" id="memDate">
+    </div>
+    <div class="field">
+      <label>Photo or video <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <label class="photo-drop" style="display:block">
+        <input type="file" id="memFile" accept="image/*,video/mp4,video/quicktime,video/webm" style="position:absolute;inset:0;opacity:0;width:100%;cursor:pointer">
+        <span id="memFileHint">Tap to choose from your gallery 📷</span>
+        <span id="memFilePrev"></span>
+      </label>
+    </div>
+    <div class="field">
+      <label>Voice note <span style="text-transform:none;letter-spacing:0">(optional, max 60s)</span></label>
+      <div class="rec-row">
+        <button class="btn btn-soft btn-sm" id="btnRec" style="flex:0 0 auto">🎙️ Record</button>
+        <span id="recState" style="font-size:12.5px;font-weight:700;color:var(--muted)">Not recorded yet</span>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn btn-plain btn-sm" id="btnPlayRec" style="display:none"><svg style="width:14px;height:14px"><use href="#i-play"/></svg> Listen</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnMemSave" style="width:100%">Keep this forever 💗</button>
+  </div>
+</div>
+
+<!-- Win modal -->
+<div class="overlay" id="winModal">
+  <div class="sheet center">
+    <div class="sheet-h"><h3>Something good happened 🌟</h3><button class="icon-btn" id="winModalClose" aria-label="Close"></button></div>
+    <div class="field">
+      <label>What did you do today?</label>
+      <textarea class="input" id="winText" placeholder="It counts. Even the small things. Especially the small things." maxlength="300"></textarea>
+    </div>
+    <button class="btn btn-primary" id="btnWinSave" style="width:100%">I'm proud of you 💛</button>
+  </div>
+</div>
+
+<!-- Passcode setup -->
+<div class="overlay" id="passModal">
+  <div class="sheet center" style="text-align:center">
+    <div class="gate-heart" style="font-size:44px;margin-bottom:8px">🔒</div>
+    <h3 style="font-family:var(--font-h);font-size:24px;margin-bottom:6px" id="passModalTitle">Set your passcode</h3>
+    <p class="gate-sub" id="passModalSub">4 digits, just for this little world</p>
+    <div class="gate-dots" style="justify-content:center;margin-bottom:20px" id="passDots"></div>
+    <div class="keypad" id="passKeypad" style="margin:0 auto;grid-template-columns:repeat(3,64px)"></div>
+    <button class="btn btn-soft btn-sm" id="passCancel" style="margin-top:20px;min-width:120px">Cancel</button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
